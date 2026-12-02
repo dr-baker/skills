@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "additions",
+    "judgments"
+  ],
+  "properties": {
+    "additions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature",
+          "quote",
+          "occurrence",
+          "evidence"
+        ],
+        "properties": {
+          "feature": {
+            "type": "string",
+            "enum": [
+              "phrase",
+              "distance",
+              "relative",
+              "compound",
+              "denominal",
+              "animacy",
+              "attachment"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "occurrence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ids",
+          "decision",
+          "reason",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "Keep",
+              "Revise",
+              "Clarify"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

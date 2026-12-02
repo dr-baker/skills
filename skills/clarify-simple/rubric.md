@@ -1,0 +1,1 @@
+Rewrite the supplied text for clarity for the intended reader. Use the flags as suggestions. Choose the wording, sentence breaks, and order yourself. Keep the meaning, conditions, uncertainty, numbers, quotations, and code faithful to the source. Leave clear wording alone and preserve any ambiguity the text cannot settle. Return only the revised text.

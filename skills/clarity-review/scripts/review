@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+skill_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+export UV_PROJECT_ENVIRONMENT="${XDG_CACHE_HOME:-$HOME/.cache}/clarity-review/venv"
+export PYTHONDONTWRITEBYTECODE=1
+exec uv run --locked --project "$skill_dir" --python 3.12 python "$skill_dir/scripts/review_cli.py" "$@"
