@@ -2,7 +2,7 @@ Review the passage in three sections. Use the stated audience, or infer it from 
 
 ## Feature inventory
 
-Scan the whole passage for each of the six features below. Give every occurrence an ID, a location, the smallest exact quotation that demonstrates it, and its feature name. Include familiar, clear, repeated, and overlapping instances. Give nested clauses their own IDs. A single span can have several features. List the features with no matches in one line. Keep editorial judgments for the next section.
+Read the whole passage for each of the six features below. For every occurrence, give an ID, its location, the shortest exact quotation that shows it, and the feature name. Include clear and familiar examples, repetitions, and overlaps. Give nested clauses their own IDs. A span can show several features. On one line, list any features you did not find. Decide what to change in the next section.
 
 | Feature | How to identify it |
 |---|---|
@@ -15,7 +15,7 @@ Scan the whole passage for each of the six features below. Give every occurrence
 
 ## Clarity judgments
 
-Account for every inventory ID. For each, choose **Keep**, **Revise**, or **Clarify**. For Keep, say why the wording works for these readers. For Revise, give the alternative and name the specific inference or rereading it saves. For Clarify, state the plausible readings, ask a focused question, and give conditional wording. Group IDs only when they share a judgment and rationale.
+Choose **Keep**, **Revise**, or **Clarify** for every ID. For Keep, explain why the wording works for these readers. For Revise, give the alternative and say what readers would otherwise have to infer or reread. For Clarify, state the plausible readings, ask one focused question, and give wording for each answer. Group IDs only when the decision and reason both apply to all of them.
 
 ## Proposed rewrite
 

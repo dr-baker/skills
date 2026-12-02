@@ -1,13 +1,15 @@
 ---
 name: clarity-review
-description: Scan English prose for six features associated with reading effort. Use for a clarity audit, audience-specific edit, or faithful proposed rewrite, including when wording should stay or the author needs to resolve ambiguity.
+description: Audit English prose for six features associated with reading effort. Use when the user wants the evidence, a decision for every sentence, and a verified rewrite for the intended audience.
 ---
 
 # Clarity review
 
-Run `scripts/review --prompt-only --audience "intended reader" draft.md` for the complete passage, numbered sentences, evidence, response format and [editorial rubric](rubric.md). In chat, act as the editor. Review every sentence, including headings and sentences with no cues. Try a faithful alternative when the reader has to recover an actor, condition or attachment. Give one reason for each distinct problem and label it a clarity edit, copyedit or question for the author. An empty issue list records a sentence that reads clearly. Use E IDs for editorial additions.
+From this skill’s directory, run `scripts/review --prompt-only --audience "intended reader" draft.md`. It returns the passage, numbered sentences, evidence, response format, and [editorial rubric](rubric.md). Act as the editor in chat. Read every sentence, including headings and sentences the scanner did not flag. Try another formulation if a reader has to work out who acted, when a condition applies, or what a phrase modifies.
 
-Save the response in the [judgment format](scripts/judgments.schema.json) and run `scripts/review --decisions decisions.json draft.md` to validate it and assemble the rewrite. Read each entire revised sentence in its paragraph before returning it. Present the decisions and proposed rewrite with the complete flag inventory available separately. Use `--format json` for exact source and rewrite spans, or `--scan-json scan.json` to reuse saved evidence. Edit the original file only on request.
+Record each distinct problem once. Give the reason and classify it as a clarity edit, a copyedit, or a question for the author. For a clear sentence, leave the issue list empty. Give editorial additions E IDs.
+
+Save the decisions in the [judgment format](scripts/judgments.schema.json). Run `scripts/review --decisions decisions.json draft.md` to check them and assemble the rewrite. Reread each revised sentence in its paragraph. Present the decisions and the rewrite. Make the full flag list available separately. Use `--format json` for exact spans in the source and rewrite. Use `--scan-json scan.json` to reuse saved evidence. Edit the original file only on request.
 
 ## Command line
 
@@ -16,7 +18,9 @@ Save the response in the [judgment format](scripts/judgments.schema.json) and ru
 ~/.agents/skills/clarity-review/scripts/review --audience "new maintainers" draft.md
 ```
 
-The first command emits local evidence with zero-based, end-exclusive Unicode character offsets. The second sends the passage and sentence-grouped cues to the configured Codex CLI for an editorial review. File and stdin work in all modes. Use `--prompt-only` to take the request to another editor. Dependencies install on first use through uv. The Python environment takes about 1.2 GiB on Apple silicon. Scans then run locally. Optional prepositional phrase checks use the system Link Grammar library and English dictionary (`brew install link-grammar` on macOS). Their availability and search limits appear in the inventory. Use `--no-attachments` to skip them.
+The first command reports local findings. Each span starts at a zero-based Unicode character offset and ends just before the second offset. The second command sends the passage and each sentence’s cues to the configured Codex CLI for review. All modes accept a file or standard input. Use `--prompt-only` to take the request to another editor.
+
+On first use, uv installs the dependencies. The Python environment takes about 1.2 GiB on Apple silicon. Subsequent scans run locally. For the optional prepositional phrase check, install the system Link Grammar library and its English dictionary (`brew install link-grammar` on macOS). The inventory reports whether this check ran and which search limits it reached. Use `--no-attachments` to skip it.
 
 See the [design review, flowchart and measured trade-offs](references/review.md) for the detection methods and their limits.
 

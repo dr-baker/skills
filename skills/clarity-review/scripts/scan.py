@@ -1,7 +1,7 @@
-"""Collect evidence from English prose. Offsets count Unicode characters in the input.
+"""Find features in English prose. Offsets count Unicode characters in the input.
 
-The six feature families come from Clark, Martin, and Mahowald (arXiv:2610.29162v1).
-Link Grammar adds an attachment check. Editors decide which findings matter in context.
+Clark, Martin, and Mahowald studied the six features (arXiv:2610.29162v1).
+Link Grammar adds a check for ambiguous attachments. The editor decides what to revise.
 """
 
 from bisect import bisect_right
