@@ -2,18 +2,20 @@ import sys
 import unittest
 from pathlib import Path
 
-import spacy
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from parser_runtime import load_parser
 from reference import Reference
-from scan import MODEL
 
 
 class LexicalEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parser = spacy.load(MODEL, exclude=["ner"])
+        cls.parser = load_parser()
         cls.reference = Reference()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.reference.close()
 
     def flags(self, text, kind):
         return [(text[start:end], evidence) for sentence in self.parser(text).sents

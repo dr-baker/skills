@@ -43,14 +43,14 @@ On 2,077 held-out English Web Treebank sentences, 5,604 of 17,119 eligible adjac
 
 For syntax, we ran spaCy on the raw text of those sentences and compared exact labeled word pairs against the human annotations. We restricted this check to active subjects and direct objects attached to lexical verbs, with at least six intervening nonpunctuation words. Each analysis had to meet the threshold independently. The annotations and spaCy use different grammatical conventions, especially around coordination.
 
-| Long link | Small model · exact / flagged / annotated | Transformer · exact / flagged / annotated | Transformer precision | Transformer recall |
+| Long link | Small model · exact / flagged / annotated | Transformer (ONNX INT8) · exact / flagged / annotated | Transformer precision | Transformer recall |
 |---|---:|---:|---:|---:|
 | Active subject | 22 / 29 / 32 | 27 / 31 / 32 | 87% | 84% |
-| Direct object | 4 / 14 / 9 | 4 / 9 / 9 | 44% | 44% |
+| Direct object | 4 / 14 / 9 | 4 / 8 / 9 | 50% | 44% |
 
-The test set had only nine annotated long-object links, so the object score may differ substantially on other writing. The scanner shows both words and their grammatical relation alongside the distance so an editor can check the link. The medium model recovered the same 26 of 41 links as the small model and raised four additional flags. The transformer recovered 31 of 41 with fewer false flags. We use it throughout the scanner. [English Web Treebank](https://universaldependencies.org/treebanks/en_ewt/) · [spaCy English models](https://spacy.io/models/en)
+The test set had only nine annotated long-object links, so the object score may differ substantially on other writing. The scanner shows both words and their grammatical relation alongside the distance so an editor can check the link. The medium model recovered the same 26 of 41 links as the small model and raised four additional flags. The transformer recovered 31 of 41 with fewer false flags (the original PyTorch FP32 runtime flagged 9 long direct objects at 44% precision; the quantized ONNX runtime flags 8 at 50% precision). We use it throughout the scanner. [English Web Treebank](https://universaldependencies.org/treebanks/en_ewt/) · [spaCy English models](https://spacy.io/models/en)
 
-On the test Mac, starting a Python process, loading the pipeline and parsing one sentence took about 2.4 seconds with the transformer and 0.6 seconds with the small model. The transformer environment took about 1.15 GiB on disk. These timings exclude the corpus lookup and Link Grammar. The extra cost buys better endpoint selection on this sample and aligns our choice with the paper’s parser. [Paper, Appendix B](https://arxiv.org/html/2610.29162v1#A2)
+To avoid PyTorch’s startup time and 2.5 GiB deserialization spike, the scanner extracts the pinned `en_core_web_trf` weights once into a local ONNX cache (FP16 memory-mapped word embeddings, FP32 outer encoder layers, and symmetric INT8 middle layers) and compiles the corpus reference into a local SQLite index. The one-time cold build peaks around 1.7 GiB while extracting the wheel; once cached (about 480 MiB on disk), warm scans run at about 285–370 MiB peak RSS with zero idle resident memory. Across the nine saved benchmark passages, the ONNX runtime reproduces all 531 flags of the PyTorch baseline identically; across the 2,077 EWT test sentences, quantization produces different scanner syntax flags on 70 sentences while preserving the same 31/41 long-link recall and aligning with the paper’s parser. [Paper, Appendix B](https://arxiv.org/html/2610.29162v1#A2)
 
 ## Why keep this architecture
 

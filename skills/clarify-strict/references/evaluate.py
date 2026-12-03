@@ -3,8 +3,12 @@
 import argparse
 from collections import Counter
 from pathlib import Path
+import sys
 
 import spacy
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from parser_runtime import MODEL, load_parser
 
 
 def sentences(path):
@@ -43,9 +47,9 @@ def links(words):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("test_conllu", type=Path)
-    cli.add_argument("--model", default="en_core_web_trf")
+    cli.add_argument("--model", default=MODEL)
     args = cli.parse_args()
-    nlp = spacy.load(args.model, exclude=["ner"])
+    nlp = load_parser() if args.model == MODEL else spacy.load(args.model, exclude=["ner"])
     totals = Counter()
     for doc, gold_words in nlp.pipe(sentences(args.test_conllu), as_tuples=True, batch_size=16):
         gold = links(gold_words)

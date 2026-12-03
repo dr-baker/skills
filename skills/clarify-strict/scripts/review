@@ -1,6 +1,64 @@
 #!/bin/sh
 set -eu
 skill_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
-export UV_PROJECT_ENVIRONMENT="${XDG_CACHE_HOME:-$HOME/.cache}/clarity-review/venv"
+cache_root="${XDG_CACHE_HOME:-$HOME/.cache}/clarity-review"
+venv="$cache_root/venv"
+stamp="$venv/.clarity-lock-stamp"
+want=$(cat "$skill_dir/pyproject.toml" "$skill_dir/uv.lock" | cksum)
+
+sync_venv() {
+    if [ ! -x "$venv/bin/python" ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$want" ]; then
+        export UV_PROJECT_ENVIRONMENT="$venv"
+        uv sync --locked --no-install-project --compile-bytecode --project "$skill_dir" --python 3.12 >&2
+        tmp_stamp=$(mktemp "$venv/.clarity-lock-stamp.XXXXXX")
+        printf '%s\n' "$want" > "$tmp_stamp"
+        mv -f "$tmp_stamp" "$stamp"
+    fi
+}
+
+if [ ! -x "$venv/bin/python" ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$want" ]; then
+    mkdir -p "$cache_root"
+    rmdir "$cache_root/.venv-sync.lock" 2>/dev/null || true
+    lock_file="$cache_root/.venv-sync.flock"
+    if command -v flock >/dev/null 2>&1; then
+        flock "$lock_file" /bin/sh -c '
+            set -eu
+            skill_dir=$1 venv=$2 stamp=$3 want=$4
+            if [ ! -x "$venv/bin/python" ] || [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$want" ]; then
+                export UV_PROJECT_ENVIRONMENT="$venv"
+                uv sync --locked --no-install-project --compile-bytecode --project "$skill_dir" --python 3.12 >&2
+                tmp_stamp=$(mktemp "$venv/.clarity-lock-stamp.XXXXXX")
+                printf "%s\n" "$want" > "$tmp_stamp"
+                mv -f "$tmp_stamp" "$stamp"
+            fi
+        ' _ "$skill_dir" "$venv" "$stamp" "$want"
+    elif command -v python3 >/dev/null 2>&1; then
+        python3 -c '
+import fcntl, os, subprocess, sys, tempfile
+lock_file, skill_dir, venv, stamp, want = sys.argv[1:6]
+with open(lock_file, "a+b") as handle:
+    fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+    cur = open(stamp).read().strip() if os.path.isfile(stamp) else ""
+    if not (os.access(os.path.join(venv, "bin", "python"), os.X_OK) and cur == want):
+        env = {**os.environ, "UV_PROJECT_ENVIRONMENT": venv}
+        subprocess.run(
+            ["uv", "sync", "--locked", "--no-install-project", "--compile-bytecode",
+             "--project", skill_dir, "--python", "3.12"],
+            env=env, stdout=sys.stderr, check=True,
+        )
+        fd, tmp = tempfile.mkstemp(prefix=".clarity-lock-stamp.", dir=venv)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                out.write(want + "\n")
+            os.replace(tmp, stamp)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
+' "$lock_file" "$skill_dir" "$venv" "$stamp" "$want"
+    else
+        sync_venv
+    fi
+fi
 export PYTHONDONTWRITEBYTECODE=1
-exec uv run --locked --project "$skill_dir" --python 3.12 python "$skill_dir/scripts/review_cli.py" "$@"
+exec "$venv/bin/python" "$skill_dir/scripts/review_cli.py" "$@"

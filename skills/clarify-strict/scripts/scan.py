@@ -5,18 +5,25 @@ Link Grammar adds a check for ambiguous attachments. The editor decides what to 
 """
 
 from bisect import bisect_right
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 import re
 
-import spacy
 from markdown_it import MarkdownIt
 
 from attachments import attachment_parser
+from parser_runtime import (
+    BACKEND_NAME,
+    MODEL,
+    ensure_model_cache,
+    load_parser,
+    load_transformer_runtime,
+    locked_model_dir,
+    preload_runtime_imports,
+)
 from reference import Reference
 from review_model import DEFAULT_GAP, FEATURES, NEWLINE, code_blocks_finding
 
-
-MODEL = "en_core_web_trf"
 NOUN = {"NOUN", "PROPN"}
 ADJUNCT_HEADS = {"day", "time", "year", "week", "month", "night", "moment", "reason",
                  "way", "occasion", "place", "morning", "afternoon", "evening"}
@@ -157,9 +164,17 @@ def syntactic_flags(sentence, min_gap, inline_spans=()):
         )
 
 
+def _open_links():
+    stack = ExitStack()
+    try:
+        links = stack.enter_context(attachment_parser())
+        return stack, links, f"{links.version}, English dictionary {links.dictionary_version}"
+    except OSError as error:
+        stack.close()
+        return None, None, f"unavailable: {error}"
+
+
 def scan(text, min_gap=DEFAULT_GAP, use_links=True):
-    nlp = spacy.load(MODEL, exclude=["ner"])
-    reference = Reference()
     blocks, code, protected = prose_ranges(text)
     lines = [0, *(m.end() for m in NEWLINE.finditer(text))]
     sentences = []
@@ -179,23 +194,37 @@ def scan(text, min_gap=DEFAULT_GAP, use_links=True):
                           priority_reason=reason))
 
     with ExitStack() as resources:
-        links = None
-        link_status = "disabled"
-        if use_links:
-            try:
-                links = resources.enter_context(attachment_parser())
-                link_status = f"{links.version}, English dictionary {links.dictionary_version}"
-            except OSError as error:
-                link_status = f"unavailable: {error}"
+        reference = resources.enter_context(Reference())
+        preload_runtime_imports()
+        # Overlap C/C++ ONNX + Link Grammar loading with spaCy's Python import and pipeline load.
+        links, link_status = None, "disabled"
+        with locked_model_dir() as model_dir:
+            with ThreadPoolExecutor(max_workers=2 if use_links else 1) as pool:
+                ort_future = pool.submit(load_transformer_runtime, model_dir)
+                links_future = pool.submit(_open_links) if use_links else None
+                try:
+                    nlp = load_parser(model_dir=model_dir, runtime_future=ort_future)
+                finally:
+                    if links_future is not None:
+                        link_stack, links, link_status = links_future.result()
+                        if link_stack is not None:
+                            resources.callback(link_stack.close)
+
+        import spacy
+
+        eligible = []
         for start, end in blocks:
-            block = text[start:end]
             if any(a <= start and end <= b for a, b in code):
                 continue
+            block = text[start:end]
             if len(block) > nlp.max_length:
                 raise ValueError(f"Paragraph on line {bisect_right(lines, start)} exceeds the parser limit.")
             inline_spans = [(a - start, b - start) for a, b in code
                             if start <= a and b <= end and text[a:a + 1] == "`"]
-            doc = nlp(block)
+            eligible.append((block, (start, inline_spans)))
+
+        for doc, (start, inline_spans) in nlp.pipe(eligible, as_tuples=True, batch_size=8):
+            doc._.trf_data = None
             for sentence in doc.sents:
                 sentences.append((start + sentence.start_char, start + sentence.end_char))
                 for detector in (syntactic_flags(sentence, min_gap, inline_spans), reference.scan(sentence)):
@@ -226,6 +255,7 @@ def scan(text, min_gap=DEFAULT_GAP, use_links=True):
     return {
         "passage": text, "features": FEATURES, "flags": flags, "code": code, "protected": protected, "sentences": sentences,
         "method": {"spacy": spacy.__version__, "model": f"{MODEL} {nlp.meta['version']}",
-                   "reference": reference.description, "minimum_intervening_words": min_gap,
-                   "link_grammar": link_status}, "attachment_limits": diagnostics,
+                   "backend": BACKEND_NAME, "reference": reference.description,
+                   "minimum_intervening_words": min_gap, "link_grammar": link_status},
+        "attachment_limits": diagnostics,
     }

@@ -20,7 +20,7 @@ Save the decisions in the [judgment format](scripts/judgments.schema.json). Run 
 
 The first command reports local findings. Each span starts at a zero-based Unicode character offset and ends just before the second offset. The second command sends the passage and each sentence’s cues to the configured Codex CLI for review. All modes accept a file or standard input. Use `--prompt-only` to take the request to another editor.
 
-On first use, uv installs the dependencies. The Python environment takes about 1.2 GiB on Apple silicon. Subsequent scans run locally. For the optional prepositional phrase check, install the system Link Grammar library and its English dictionary (`brew install link-grammar` on macOS). The inventory reports whether this check ran and which search limits it reached. Use `--no-attachments` to skip it.
+On first use, uv installs the dependencies and builds local caches for the ONNX-quantized `en_core_web_trf` encoder and SQLite reference index (about 480 MiB total on Apple silicon, with no PyTorch runtime). Subsequent scans execute the cached Python environment directly. For the optional prepositional phrase check, install the system Link Grammar library and its English dictionary (`brew install link-grammar` on macOS). The inventory reports whether this check ran and which search limits it reached. Use `--no-attachments` to skip it.
 
 See the [design review, flowchart and measured trade-offs](references/review.md) for the detection methods and their limits.
 
