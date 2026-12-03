@@ -1,0 +1,7 @@
+interface:
+  display_name: "Coding Principles"
+  short_description: "Core rules for code, configs, lifecycles, and lints"
+  default_prompt: "Use $coding-principles while implementing, refactoring, or reviewing this code."
+
+policy:
+  allow_implicit_invocation: true

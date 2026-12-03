@@ -3,6 +3,7 @@
 My personal skills for editing prose, designing interfaces, writing SQL, working with Git, and maintaining skills.
 
 - [Interaction design](skills/interaction-design-v2/SKILL.md) guides custom interactions, visual hierarchy, progressive disclosure, and reviews through the audience's eyes.
+- [Coding principles](skills/coding-principles/SKILL.md) covers self-documenting types over comments, compiled subsystem configs, committed data, cache cleanup, explicit lifecycles, and fast cross-boundary lints.
 - [SQL style](skills/sql-style/SKILL.md) defines compact analytical SQL, with separate rules for short queries and production reporting.
 - [AGENTS.md charter](skills/agents-md-charter/SKILL.md) keeps project instructions focused on goals, pointers, invariants, and vocabulary.
 - [Commit style](skills/commit-style/SKILL.md) groups changes by concept and writes commits as changelog entries.
