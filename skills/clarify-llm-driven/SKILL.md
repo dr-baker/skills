@@ -1,13 +1,13 @@
 ---
-name: clarify-old
+name: clarify-llm-driven
 description: Review English prose without a scanner. Use the original six-feature rubric to find occurrences, judge each in context, and propose a rewrite.
 ---
 
-# Scanner-free clarity review
+# Clarify LLM driven
 
 Read the whole passage using the [review rubric](rubric.md). Use the author's intended audience, or infer it from the text. In chat, return three sections in order. List the features you found, explain which occurrences warrant a change, and give the complete rewrite. Edit the source only on request.
 
-From a shell, run `~/.agents/skills/clarify-old/scripts/review [--audience "intended readers"] [file]`. The command sends UTF-8 text from the file or standard input to the configured Codex CLI. Add `--prompt-only` to print the request for another model.
+From a shell, run `~/.agents/skills/clarify-llm-driven/scripts/review [--audience "intended readers"] [file]`. The command sends UTF-8 text from the file or standard input to the configured Codex CLI. Add `--prompt-only` to print the request for another model.
 
 ## Research basis
 

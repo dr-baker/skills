@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clarify Strict"
+  short_description: "Review each sentence and keep a complete list of flags"
+  default_prompt: "Use $clarify-strict to scan for the six features and ambiguous attachments. Read each sentence in context. Distinguish clarity edits, copyedits, and questions for the author. Give me the proposed rewrite."

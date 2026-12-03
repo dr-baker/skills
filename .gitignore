@@ -5,9 +5,9 @@
 !/skills/
 /skills/*
 !/skills/agents-md-charter/
-!/skills/clarify-old/
-!/skills/clarify-simple/
-!/skills/clarity-review/
+!/skills/clarify-llm-driven/
+!/skills/clarify/
+!/skills/clarify-strict/
 !/skills/commit-style/
 !/skills/cow-worktree/
 !/skills/git-style/

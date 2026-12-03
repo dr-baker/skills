@@ -12,11 +12,11 @@ My personal skills for editing prose, designing interfaces, writing SQL, working
 
 ## Clarity editing
 
-- **Rewrite a passage.** The [simple rewrite](skills/clarify-simple/SKILL.md) gives the editor the whole passage and everything the local scanner flagged. The editor can split or reorder sentences and returns the revised prose.
-- **See what the model notices on its own.** In the [original review](skills/clarify-old/SKILL.md), the model finds the features itself, judges each occurrence in context, and proposes a rewrite.
-- **Inspect the evidence for each decision.** The [structured review](skills/clarity-review/SKILL.md) uses the same scanner as the simple rewrite. The editor reviews every sentence, and the tool checks each proposed edit against the source.
+- **Rewrite a passage.** [Clarify](skills/clarify/SKILL.md) gives the editor the whole passage and everything the local scanner flagged. The editor can split or reorder sentences and returns the revised prose.
+- **See what the model notices on its own.** In [Clarify LLM driven](skills/clarify-llm-driven/SKILL.md), the model finds the features itself, judges each occurrence in context, and proposes a rewrite.
+- **Inspect the evidence for each decision.** [Clarify strict](skills/clarify-strict/SKILL.md) uses the same scanner as Clarify. The editor reviews every sentence, and the tool checks each proposed edit against the source.
 
-Thomas Hikaru Clark, Matias B. Martin, and Kyle Mahowald studied six features associated with reading effort. The scanner adapts their measures for individual passages. An optional seventh check flags prepositional phrases with competing readings. [Why is AI-generated language so hard to understand?](https://arxiv.org/html/2610.29162v1) · [Detection methods and evaluation](skills/clarity-review/references/review.md)
+Thomas Hikaru Clark, Matias B. Martin, and Kyle Mahowald studied six features associated with reading effort. The scanner adapts their measures for individual passages. An optional seventh check flags prepositional phrases with competing readings. [Why is AI-generated language so hard to understand?](https://arxiv.org/html/2610.29162v1) · [Detection methods and evaluation](skills/clarify-strict/references/review.md)
 
 ## Keep one source folder
 

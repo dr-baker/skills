@@ -74,7 +74,7 @@ def review_request(scan, audience, approach):
         schema = directory / "judgments.schema.json"
         packet = {"audience": audience, **scan, "flags": flags}
     else:
-        directory = ROOT.parent / "clarify-simple"
+        directory = ROOT.parent / "clarify"
         schema = None
         packet = {"audience": audience, "passage": scan["passage"], "flags": rewrite_flags(scan["flags"])}
     rubric = (directory / "rubric.md").read_text(encoding="utf-8")
@@ -118,7 +118,7 @@ def main():
     if args.scan and args.scan_json:
         cli.error("--scan cannot be combined with --scan-json.")
     if args.decisions and args.approach == "free":
-        cli.error("clarify-simple returns rewritten text directly and accepts no judgment file.")
+        cli.error("clarify returns rewritten text directly and accepts no judgment file.")
     result = _load_scan(args)
     if args.scan:
         print(json.dumps(result, ensure_ascii=False, indent=2))

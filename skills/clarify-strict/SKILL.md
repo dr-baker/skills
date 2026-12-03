@@ -1,9 +1,9 @@
 ---
-name: clarity-review
+name: clarify-strict
 description: Audit English prose for six features associated with reading effort. Use when the user wants the evidence, a decision for every sentence, and a verified rewrite for the intended audience.
 ---
 
-# Clarity review
+# Clarify strict
 
 From this skill’s directory, run `scripts/review --prompt-only --audience "intended reader" draft.md`. It returns the passage, numbered sentences, evidence, response format, and [editorial rubric](rubric.md). Act as the editor in chat. Read every sentence, including headings and sentences the scanner did not flag. Try another formulation if a reader has to work out who acted, when a condition applies, or what a phrase modifies.
 
@@ -14,8 +14,8 @@ Save the decisions in the [judgment format](scripts/judgments.schema.json). Run 
 ## Command line
 
 ```sh
-~/.agents/skills/clarity-review/scripts/review --scan draft.md
-~/.agents/skills/clarity-review/scripts/review --audience "new maintainers" draft.md
+~/.agents/skills/clarify-strict/scripts/review --scan draft.md
+~/.agents/skills/clarify-strict/scripts/review --audience "new maintainers" draft.md
 ```
 
 The first command reports local findings. Each span starts at a zero-based Unicode character offset and ends just before the second offset. The second command sends the passage and each sentence’s cues to the configured Codex CLI for review. All modes accept a file or standard input. Use `--prompt-only` to take the request to another editor.

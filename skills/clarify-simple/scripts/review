@@ -1,3 +1,0 @@
-#!/bin/sh
-set -eu
-exec "$HOME/.agents/skills/clarity-review/scripts/review" "$@" --approach free

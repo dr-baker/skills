@@ -18,7 +18,7 @@ class Approaches(unittest.TestCase):
              "priority": "background", "priority_reason": "attested", "evidence": "Seen elsewhere."}]}
 
     def test_original_skill_sends_only_the_audience_and_passage(self):
-        original = SCRIPTS.parents[1] / "clarify-old"
+        original = SCRIPTS.parents[1] / "clarify-llm-driven"
         text = "Email the invoice. Email the invoice."
         res = subprocess.run([str(original / "scripts" / "review"), "--prompt-only", "--audience", "Office staff"],
                              input=text, text=True, capture_output=True, check=True)
