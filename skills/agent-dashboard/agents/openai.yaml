@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Dashboard"
+  short_description: "Build dashboards people and agents can explore"
+  default_prompt: "Use $agent-dashboard to build an interactive dashboard from my data."

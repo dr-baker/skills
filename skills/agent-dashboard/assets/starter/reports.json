@@ -1,0 +1,4 @@
+{
+  "index": { "entry": "src/main.jsx", "title": "Capacity review" },
+  "distribution": { "entry": "src/distribution.jsx", "title": "Distribution review" }
+}

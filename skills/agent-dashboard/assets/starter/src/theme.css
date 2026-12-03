@@ -1,0 +1,176 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+:root {
+  --paper: #faf9f6;
+  --foreground: #1a2b30;
+  --background: #fff;
+  --muted: #eaf0ef;
+  --muted-foreground: #506468;
+  --border: #cbd4d3;
+  --axis: #586b70;
+  --series-1: #266b78;
+  --series-2: #875137;
+  --ring: #126394;
+  --radius: 0.45rem;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--paper);
+}
+
+@theme inline {
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-ring: var(--ring);
+  --color-input: var(--axis);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+#root {
+  max-width: 54rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+h1,
+.finding-value {
+  font:
+    500 clamp(2.25rem, 6vw, 3.7rem) / 1.08 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+section {
+  margin: 2rem 0;
+}
+select,
+summary,
+button,
+input[type="radio"] {
+  cursor: pointer;
+}
+header label {
+  display: grid;
+  gap: 0.24rem;
+  font-size: 0.84rem;
+  color: var(--muted-foreground);
+}
+select {
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="chart"] :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.plot {
+  width: 100%;
+  height: clamp(13rem, 32vw, 17rem);
+  min-width: 0;
+  margin-block: 1rem;
+  aspect-ratio: auto;
+}
+.recharts-text {
+  font-size: 0.78rem;
+}
+.muted,
+footer {
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 0.65rem 0.4rem;
+  text-align: end;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+td:first-child,
+th:first-child {
+  text-align: start;
+}
+thead th {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+tbody th {
+  font-weight: 550;
+}
+thead button {
+  font: inherit;
+  color: inherit;
+}
+thead button:hover,
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.finding {
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--border);
+}
+.report-choices > span {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+.finding .report-choices { margin-top: 1rem; }
+.report-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+summary {
+  font-weight: 600;
+  padding: 0.5rem 0;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+}
+
+@media (max-width: 28rem) {
+  td,
+  th {
+    padding: 0.6rem 0.18rem;
+    font-size: 0.82rem;
+  }
+  .recharts-text {
+    font-size: 0.7rem;
+  }
+}
