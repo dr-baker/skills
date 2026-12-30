@@ -1,36 +1,32 @@
 ---
 name: house-skills
-description: How Daniel's skills are organized — the canonical git-tracked home, symlink rules, and procedures for adding, editing, moving, or retiring a skill. Use when creating or installing a skill, editing an existing skill's file, or deciding where a skill should live.
+description: Manage Daniel's canonical git-tracked skills home and symlinks. Use when adding, installing, editing, moving, or retiring skills or deciding where a skill belongs.
 ---
 
-# House Skills
+# House skills
 
-One canonical copy per skill. Harness directories contain symlinks, never copies — stale copies drifting apart was the historical failure mode.
+Keep one canonical copy in `~/.agents/skills/<name>/`. Edit there or through a symlink. Copies in harness directories drift apart.
 
 ## Layout
 
-- `~/.agents/skills/` — canonical home for every skill. `~/.agents` is the checkout of `https://github.com/dr-baker/skills`. All edits land here (editing through a harness symlink is fine — same file).
-- The public repo tracks only the skill folders explicitly allowed in `~/.agents/.gitignore`. Other skills stay in the same canonical folder, local and ignored. Add a folder to the public allowlist only when Daniel asks to publish it.
-- `~/.claude/skills/` and `~/.codex/skills/` — symlink farms pointing into the home. Real directories are allowed only for harness internals:
+- `~/.agents` is the checkout of `https://github.com/dr-baker/skills`. The public repo tracks only skill folders allowed by `~/.agents/.gitignore`. Keep unpublished skills local and ignored in the same home. Never force-add them.
+- `~/.claude/skills/` and `~/.codex/skills/` contain symlinks to the home. Only harness internals may be real directories:
   - Claude: `create-agent`, `subagents`
-  - Codex: `codex-primary-runtime`, `usage-codex`, and `model-subagents` (its `runs/` dir is live runner infrastructure with absolute paths in logs — never move it)
-- `~/Developer/pi Config/skills/` — symlinks into the home; kept so pi finds its skills.
-- `~/.agents/skills-archive/` — retired skills. Archive rather than delete unless told otherwise.
-- `~/.agents/.local-history/pre-public-2026-10-02/git/` — the original local Git metadata, preserved before adopting the public repo's history. Keep it local. Read its history with `git --git-dir="$HOME/.agents/.local-history/pre-public-2026-10-02/git" log`.
+  - Codex: `codex-primary-runtime`, `usage-codex`, `model-subagents`. Never move `model-subagents/runs/`. Live runner logs use absolute paths.
+- Keep pi's links in `~/Developer/pi Config/skills/` for discovery.
+- Preserve the original Git metadata locally. Read it with `git --git-dir="$HOME/.agents/.local-history/pre-public-2026-10-02/git" log`.
 
 ## Procedures
 
-**Add a skill:** create `~/.agents/skills/<name>/SKILL.md`, then link it into each harness that should see it:
+Create `~/.agents/skills/<name>/SKILL.md` and link its folder into each harness that needs it:
 
 ```bash
 ln -s ../../.agents/skills/<name> ~/.claude/skills/<name>
 ln -s ../../.agents/skills/<name> ~/.codex/skills/<name>
 ```
 
-**Edit a skill:** follow the symlink and edit the canonical file. Never copy a skill directory into a harness dir.
+Scripts inside skills must reference their own files via `~/.agents/skills/<name>/...`.
 
-**Retire a skill:** move the canonical dir into `~/.agents/skills-archive/` and remove the harness symlinks.
+When retiring, move the canonical directory to `~/.agents/skills-archive/` and remove harness symlinks. Delete only on request.
 
-**Scripts inside skills** must reference their own files via `~/.agents/skills/<name>/...` paths.
-
-**Commit** public skill changes in `~/.agents` using `$commit-style`, then push that repo when publication is authorized. Unpublished skills are ignored by the public repo; never force-add them to bypass the allowlist.
+Add a folder to the public allowlist only when Daniel requests publication. Commit public skill changes in `~/.agents` with `$commit-style`, then push that repo when publication is authorized.
