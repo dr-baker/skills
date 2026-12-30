@@ -4,8 +4,8 @@ My personal skills for editing prose, designing interfaces, writing SQL, working
 
 - [Agent dashboard](skills/agent-dashboard/SKILL.md) builds standalone dashboards with shadcn Charts, TanStack Table, and UI SDK controls that people and agents can operate.
 - [Interaction design](skills/interaction-design-v2/SKILL.md) guides custom interactions, visual hierarchy, progressive disclosure, and reviews through the audience's eyes.
-- [Coding principles](skills/coding-principles/SKILL.md) covers invariants, typed defaults, resource ownership and cache cleanup.
-- [SQL style](skills/sql-style/SKILL.md) covers compact analytical SQL and checks for shared reports.
+- [Coding principles](skills/coding-principles/SKILL.md) covers self-documenting types over comments, compiled subsystem configs, committed data, cache cleanup, explicit lifecycles, and fast cross-boundary lints.
+- [SQL style](skills/sql-style/SKILL.md) defines compact analytical SQL, with separate rules for short queries and production reporting.
 - [AGENTS.md charter](skills/agents-md-charter/SKILL.md) keeps project instructions focused on goals, pointers, invariants, and vocabulary.
 - [Commit style](skills/commit-style/SKILL.md) groups changes by concept and writes commits as changelog entries.
 - [Git style](skills/git-style/SKILL.md) organizes feature work and merges so first-parent history reads like a changelog.
@@ -14,9 +14,9 @@ My personal skills for editing prose, designing interfaces, writing SQL, working
 
 ## Clarity editing
 
-- **Rewrite a passage.** [Clarify](skills/clarify/SKILL.md) returns the revised prose. The local scanner is optional.
+- **Rewrite a passage.** [Clarify](skills/clarify/SKILL.md) gives the editor the whole passage and everything the local scanner flagged. The editor can split or reorder sentences and returns the revised prose.
 - **See what the model notices on its own.** In [Clarify LLM driven](skills/clarify-llm-driven/SKILL.md), the model finds the features itself, judges each occurrence in context, and proposes a rewrite.
-- **Inspect the evidence for each decision.** [Clarify strict](skills/clarify-strict/SKILL.md) uses the local scanner. The editor reviews every sentence, and the tool checks each proposed edit against the source.
+- **Inspect the evidence for each decision.** [Clarify strict](skills/clarify-strict/SKILL.md) uses the same scanner as Clarify. The editor reviews every sentence, and the tool checks each proposed edit against the source.
 
 Thomas Hikaru Clark, Matias B. Martin, and Kyle Mahowald studied six features associated with reading effort. The scanner adapts their measures for individual passages. An optional seventh check flags prepositional phrases with competing readings. [Why is AI-generated language so hard to understand?](https://arxiv.org/html/2610.29162v1) · [Detection methods and evaluation](skills/clarify-strict/references/review.md)
 

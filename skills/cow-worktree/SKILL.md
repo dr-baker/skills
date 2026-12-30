@@ -1,14 +1,41 @@
 ---
 name: cow-worktree
-description: Create an isolated copy-on-write Git worktree under agent_features/.worktrees on macOS with APFS.
+description: Use when starting implementation work that should happen in an isolated copy-on-write Git worktree under agent_features/.worktrees.
 ---
 
-From the source repository, run the installed helper:
+# COW Worktree
 
-```sh
-~/.agents/skills/cow-worktree/scripts/create-cow-worktree --branch <branch> --worktree agent_features/.worktrees/<slug>
+Before editing files, create an isolated worktree with the bundled skill script.
+Do not look for this helper in the target repo's `scripts/` folder.
+
+Default policy unless the user explicitly says otherwise:
+
+- Start from committed `HEAD`.
+- Allow dirty source checkouts.
+- Ignore staged, unstaged, untracked, and ignored source changes.
+- Require copy-on-write creation.
+- Fail if copy-on-write is unavailable.
+- Work only inside the created worktree.
+- Do not merge.
+
+Run the installed helper:
+
+```bash
+~/.agents/skills/cow-worktree/scripts/create-cow-worktree --branch <branch-name> --worktree agent_features/.worktrees/<slug>
 ```
 
-The default requires cloning support and starts at committed HEAD. Local edits stay in the source checkout. Work in the new directory.
+The script defaults to:
 
-When retiring a checkout, preserve branches, unique files including ignored ones, uncommitted work, and anything in use.
+```text
+dirty-policy=head
+clone-mode=require
+base=HEAD
+```
+
+If the source checkout is dirty, tell the user:
+
+```text
+Source checkout has uncommitted changes; the worktree starts from HEAD and ignores them.
+```
+
+After creation, `cd` into the worktree and do all work there. Final response must include the worktree path, branch/base, and verification run.
